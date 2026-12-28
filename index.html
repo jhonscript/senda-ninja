@@ -422,6 +422,16 @@ body.land #alive small.mk{margin:0 0 0 6px;padding:0 6px}
 #banner small{font-size:12px;font-weight:700;color:#d9dfeb;overflow:hidden;text-overflow:ellipsis}
 
 #feed{transition:opacity .2s}
+#feed div{max-width:74vw;box-sizing:border-box}#feed small{font-size:10.5px;font-weight:600;color:#cfd6e6;margin-left:4px}
+/* rótulos reducidos: l1 = solo la barra; l2 = un punto (del compañero queda su número) */
+.lb.l1 .nm,.lb.l1 .st,.lb.l1 .pw,.lb.l1 .ds,.lb.l2 .nm,.lb.l2 .st,.lb.l2 .pw,.lb.l2 .hb,.lb.l2 .ds{display:none!important}
+.lb.l1:not(.caido) .hb{height:4px;width:40px;margin-left:auto;margin-right:auto;opacity:.9}
+.lb.mob.l1 .nm:has(b){display:block!important;font-size:0}.lb.mob.l1 .nm b{font-size:10px}.lb.mob.l1 .nm span,.lb.mob.l1 .nm small{display:none!important}
+.lb.l2::after{content:'';display:block;width:8px;height:8px;margin:0 auto;border-radius:50%;background:#e8ecf5;border:1.5px solid rgba(8,11,20,.8);box-sizing:border-box}
+.lb.foe.l2::after{background:#ff5d5d}.lb.mob.l2::after{background:#ffa53d;width:7px;height:7px}.lb.ally.l2::after{display:none}
+.lb.hunt .hb{width:58px;margin-left:auto;margin-right:auto}.lb .ds{display:block}
+.insTabs{display:flex;gap:6px;margin:0 0 8px}.insTabs button{flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#cfd6e6;font-weight:800;font-size:13px}.insTabs button.on{background:var(--gold);color:#2a1a05;border-color:transparent}
+#ins .insH{display:flex;gap:8px;padding:6px 2px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;line-height:1.3}#ins .insH small{flex:none;width:32px;color:#aab3cc;font-weight:700}
 #feed{position:absolute;right:8px;top:164px;max-height:84px;overflow:hidden;text-align:right;font-size:11.5px;font-weight:700;text-shadow:0 1px 2px #000}
 #feed div{margin-top:3px;background:rgba(13,18,30,.55);border-radius:7px;padding:2px 7px;display:inline-block;clear:both;float:right;max-height:40px;overflow:hidden;animation:fdin .22s ease-out;transition:opacity .26s,max-height .26s,margin .26s,padding .26s}
 #feed div.out{opacity:0;max-height:0;margin-top:0;padding-top:0;padding-bottom:0}
@@ -774,7 +784,7 @@ body.ibar #verTag{display:none}
   <div id="hitfx"></div>
   <div id="downfx"><b>DERRIBADO</b></div>
   <div id="furyfx"><i></i></div>
-  <div id="ins" class="hide"><div class="bagH"><b>Jugadores</b><button class="bagX" aria-label="Cerrar">✕</button></div><div id="insL"></div></div>
+  <div id="ins" class="hide"><div class="bagH"><b>La partida</b><button class="bagX" aria-label="Cerrar">✕</button></div><div id="insTabs" class="insTabs"><button data-instab="0" class="on">Jugadores</button><button data-instab="1">Lo que pasó</button></div><div id="insL"></div></div>
   <div id="bag" class="hide"><div class="bagH"><b>Mochila</b><button class="bagX" aria-label="Cerrar">✕</button></div><div id="bagL"></div><div class="bagN">Lo que sueltes queda a tus pies: un compañero lo toma al pasar (un rival también). Tú no lo vuelves a tomar hasta que te alejes.</div></div>
   <div id="labels"></div>
   <div id="mechMenu" class="hide"><div class="mmC"></div></div>
@@ -838,6 +848,6 @@ body.ibar #verTag{display:none}
 <div id="ui"></div>
 <div id="flash" style="position:absolute;left:0;top:0;width:100%;height:100%;background:#eaf2ff;opacity:0;pointer-events:none;z-index:5"></div>
 <div id="rot" class="hide">Gira el teléfono<br>para jugar en vertical</div>
-<script src="game.js?v=3.73"></script>
+<script src="game.js?v=3.74"></script>
 </body>
 </html>
