@@ -23,9 +23,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 input{-webkit-user-select:text;user-select:text}
 #c{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 /* viñeta: bordes un poco más oscuros (aire de cine); no estorba, ni a los toques ni al HUD */
-#vig{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 58%,rgba(4,8,18,.32) 100%)}
-body.ibar #vig{height:calc(100% - var(--ibarH) - var(--sabR))}
-body:not(.ibar) #vig{display:none}
+#vin{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 58%,rgba(4,8,18,.32) 100%)}
+body:not(.ibar) #vin{display:none}
 .hide{display:none!important}
 button{font-family:inherit;color:inherit;border:0;background:none;padding:0;margin:0;outline:none}
 
@@ -233,16 +232,11 @@ img.mthumb[src=""]{visibility:visible}
 
 /* ---------- HUD ---------- */
 #hud{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
-/* barra de abajo (objetivo + aviso): el juego y sus botones terminan donde empieza ella; nada queda encima del juego */
-:root{--ibarH:30px}
-#ibar{display:none;position:absolute;left:0;right:0;bottom:0;height:calc(var(--ibarH) + var(--sab));padding-bottom:var(--sab);box-sizing:border-box;background:#0b1020;border-top:1px solid rgba(255,255,255,.1);flex-direction:column;justify-content:center;pointer-events:none;z-index:3}
+:root{--ibarH:26px}
+/* objetivo y aviso del momento: un renglón flotante arriba, debajo del reloj y los botones (ui.js pone el top) */
+#ibar{display:none;position:absolute;left:8px;right:8px;top:164px;height:var(--ibarH);justify-content:center;pointer-events:none;z-index:3}
 body.ibar #ibar{display:flex}
-/* --sabR: el borde de abajo del celular (Chrome de borde a borde lo da >0); #hud pone --sab en 0 para lo de adentro, así que su alto usa --sabR */
-body{--sabR:var(--sab)}
-body.ibar #c,body.ibar #hud{height:calc(100% - var(--ibarH) - var(--sabR))}
-body.ibar #hud{--sab:0px}
 body.party #ibar{display:none}
-body.party.ibar #c,body.party.ibar #hud{height:100%}
 #labels,#dmg{position:absolute;left:0;top:0;width:100%;height:100%}
 .lb{position:absolute;left:0;top:0;width:64px;margin-left:-32px;text-align:center;will-change:transform}
 .lb .nm{font-size:10.5px;font-weight:800;text-shadow:0 1px 2px #000,0 0 3px #000;white-space:nowrap;overflow:hidden}
@@ -266,6 +260,8 @@ body.party.ibar #c,body.party.ibar #hud{height:100%}
 .lb.me.mid .hb i{background:#ffb347}.lb.me.mid .hv{color:#ffc56b}
 .lb.me.low .hb i{background:#ff4d4d;animation:lowb .5s ease-in-out infinite alternate}.lb.me.low .hv{color:#ff7a7a}
 .lb.me.low .hb{box-shadow:0 0 0 1px #ff8a8a,0 0 8px rgba(255,60,60,.8)}
+.lb.caido:not(.me){width:130px;margin-left:-65px}.lb.caido:not(.me) .hb{width:46px;margin-left:auto;margin-right:auto}.lb.caido .st{white-space:nowrap}
+.lb.caido .hb i,.lb.me.caido .hb i{background:#ff9a3d}.lb.me.caido .hv{color:#ffb970}
 .lb.me.rg .hb{box-shadow:0 0 0 1px #9dffb3,0 0 9px rgba(95,227,127,.9)}
 @keyframes lowb{from{opacity:1}to{opacity:.45}}
 .tp.hmid .hb i{background:#ffb347!important}.tp.hlow .hb i{background:#ff4d4d!important}
@@ -354,7 +350,7 @@ body.mapbig #aedges,body.drop #aedges,body.party #aedges{display:none}
 .tp .hb{height:5px;background:rgba(255,255,255,.14);border-radius:3px;margin-top:2px;overflow:hidden}
 .tp .hb i{display:block;height:100%;background:#5fe37f}
 
-.tp.down{opacity:.8}.tp.down .hb i{background:#ff7b6b}
+.tp.down .hb i{background:#ff9a3d}
 .tp.out{opacity:.4}
 .tp.foc{background:rgba(40,52,82,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 #mid{flex:1;text-align:center;padding:0 6px}
@@ -373,9 +369,8 @@ body.land #alive small.mk{margin:0 0 0 6px;padding:0 6px}
 #bMenu{position:absolute;right:0;top:110px;width:44px;height:38px;border-radius:10px;background:rgba(13,18,30,.75);border:1px solid rgba(255,255,255,.25);font-size:18px;font-weight:900;pointer-events:auto}
 #ping{position:absolute;left:0;top:112px;font-size:10px;color:#cfd6e6;text-shadow:0 1px 2px #000;font-weight:700}
 #obj .s{display:none!important}
-body:not(.land) #banner{position:absolute;left:0;right:0;top:0;height:var(--ibarH);border-top:0;background:#0b1020}
-body:not(.land) #banner:not(.on){visibility:hidden}
-#obj{display:flex;align-items:center;height:var(--ibarH);min-width:0;padding:0 10px 0 6px}
+#obj{display:flex;align-items:center;height:var(--ibarH);box-sizing:border-box;min-width:0;max-width:100%;padding:0 12px 0 8px;border-radius:13px;background:rgba(13,18,30,.68)}
+#obj.vac,body.bn #obj{visibility:hidden}
 #obj .s{width:19px;height:19px;margin-right:2px;opacity:.28;flex:none}
 #obj .s.on{opacity:1}
 #obj span{font-size:12.5px;font-weight:800;line-height:1.2;margin-left:4px}
@@ -391,6 +386,7 @@ body:not(.land) #banner:not(.on){visibility:hidden}
 #me .mH{position:relative;display:flex;align-items:center;gap:7px}
 #me .mB{flex:1;height:16px;border-radius:8px;background:rgba(0,0,0,.62);border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 6px rgba(0,0,0,.55);overflow:hidden}
 #me .mB i{display:block;height:100%;width:100%;background:linear-gradient(180deg,#fff,#d6dbe6);transition:width .15s linear}
+#me.caido .mB i{background:linear-gradient(180deg,#ffb765,#ff8a2b)}#me.caido .mB{border-color:#ffb765}#me.caido .mV{color:#ffc27d}
 #me .mV{font:900 19px/1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 4px #000;min-width:34px}
 #me .mD{position:absolute;right:0;bottom:100%;margin-bottom:3px;font:900 15px/1 system-ui,sans-serif;text-shadow:0 1px 3px #000,0 0 3px #000;opacity:0;transition:opacity .35s}
 #me .mD.on{opacity:1}#me .mD.dm{color:#ff6b6b}#me .mD.hl{color:#7dff9a}
@@ -416,8 +412,8 @@ body:not(.land) #banner:not(.on){visibility:hidden}
 #pows i.fz{background:linear-gradient(90deg,#ffb347,#ff6a3d);color:#2a0d05;font-size:12px;padding:4px 9px}
 #pows i.dot{width:12px;height:12px;padding:0;border-radius:50%;margin-right:3px}
 #pows i.fz small{display:block;font-size:10px;font-weight:800;opacity:.8}
-#banner{height:25px;display:flex;align-items:center;gap:7px;min-width:0;padding:0 10px;border-top:1px solid rgba(255,255,255,.07);font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.0;transition:opacity .2s}
-#banner.on{opacity:1;background:linear-gradient(90deg,color-mix(in srgb,currentColor 22%,transparent),transparent 70%)}
+#banner{position:absolute;left:50%;top:0;transform:translateX(-50%);width:max-content;max-width:100%;box-sizing:border-box;height:var(--ibarH);display:flex;align-items:center;gap:7px;padding:0 12px 0 8px;border-radius:13px;background:rgba(9,13,24,.88);font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;opacity:0;transition:opacity .2s}
+#banner.on{opacity:1;box-shadow:0 0 0 1.5px color-mix(in srgb,currentColor 55%,transparent)}
 #banner::before{content:'';flex:none;width:4px;height:15px;border-radius:2px;background:currentColor}
 #banner small{font-size:12px;font-weight:700;color:#d9dfeb;overflow:hidden;text-overflow:ellipsis}
 
@@ -426,6 +422,8 @@ body:not(.land) #banner:not(.on){visibility:hidden}
 #feed div{margin-top:3px;background:rgba(13,18,30,.55);border-radius:7px;padding:2px 7px;display:inline-block;clear:both;float:right;max-height:40px;overflow:hidden;animation:fdin .22s ease-out;transition:opacity .26s,max-height .26s,margin .26s,padding .26s}
 #feed div.out{opacity:0;max-height:0;margin-top:0;padding-top:0;padding-bottom:0}
 @keyframes fdin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+/* con el recuadro de levantar o entregar a la vista, la lista baja para no montarse */
+body:not(.land) #hud:has(#deliver:not(.hide)) #feed{margin-top:64px}
 #feed{transition:top .25s ease}
 #deliver{position:absolute;left:calc(8px + var(--sal,0px));top:var(--dlvY,150px);width:min(36%,150px);text-align:left;font-size:12px;line-height:1.2;background:rgba(13,18,30,.72);border-radius:10px;padding:6px 8px;font-size:13px;font-weight:900;text-shadow:0 1px 3px #000}
 #deliver .bar{height:12px;border-radius:7px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.4);overflow:hidden;margin-top:4px}
@@ -509,16 +507,14 @@ body.land #me{bottom:calc(158px + var(--sab))}
 /* ---- de lado (celular horizontal), ordenado por zonas, nada encima de otra cosa ----
    arriba izq: compañeros y, debajo, tu tarjeta · arriba centro: reloj en dos renglones y la lista de lo que pasa ·
    arriba der: minimapa con sus tres botones debajo · abajo izq: palanca · abajo der: espada en la esquina, salto
-   encima, estrella y las tres técnicas en fila a su izquierda · barra de abajo en un solo renglón */
-body.land{--ibarH:30px}
+   encima, estrella y las tres técnicas en fila a su izquierda · objetivo y aviso, debajo del reloj */
 #tick{display:none}
-body.land #ibar{flex-direction:row;align-items:stretch}
-body.land #obj{flex:1 1 36%;height:auto}
-body.land #banner{flex:1 1 34%;height:auto;border-top:0;border-left:1px solid rgba(255,255,255,.1)}
-/* de lado, lo último que pasó (tomó el pergamino, derribó a…) va en la barra, a la derecha */
-body.land #tick{display:flex;align-items:center;flex:1 1 30%;min-width:0;padding:0 10px;border-left:1px solid rgba(255,255,255,.1);font-size:12px;font-weight:700;color:#e7dcc5;white-space:nowrap;overflow:hidden;transition:opacity .4s}
+body.land #ibar{left:322px;right:146px}
+/* de lado, lo último que pasó (tomó el pergamino, derribó a…) va debajo del objetivo */
+body.land #tick{display:block;position:absolute;left:0;right:0;top:calc(var(--ibarH) + 3px);text-align:center;font-size:11.5px;font-weight:700;color:#e7dcc5;text-shadow:0 1px 2px #000,0 0 3px #000;white-space:nowrap;overflow:hidden;transition:opacity .4s}
 body.land #tick>*{overflow:hidden;text-overflow:ellipsis}
-body.land #tick.old{opacity:.45}
+body.land #tick.old{opacity:0}
+body.mapbig #tick,body.drop #tick{display:none!important}
 body.land #feed{display:none!important}
 body.land #team{max-width:170px}
 body.land #mid{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 8px;align-content:flex-start}
@@ -538,7 +534,7 @@ body.land:not(.mapbig) #bIns{top:54px}
 body.land:not(.mapbig) #bBag.hide + #bIns{right:84px;top:27px}
 body.land #ping{display:none}
 /* mapa abierto de lado: del alto que quede, a la izquierda del centro, con pausa a su lado */
-body.land.mapbig{--mmW:calc(100vh - var(--ibarH) - var(--sab) - 16px)}
+body.land.mapbig{--mmW:calc(100vh - var(--sab) - 16px)}
 body.land.mapbig #mm{top:6px}
 body.land.mapbig #bMenu{top:0;bottom:auto;left:auto;right:calc(100% + 10px)}
 body.land #me{width:min(176px,30vw);gap:3px}
@@ -766,7 +762,7 @@ body.ibar #verTag{display:none}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="vig"></div>
+<div id="vin"></div>
 
 <div id="hud" class="hide">
   <div id="lowhp"></div>
@@ -837,6 +833,6 @@ body.ibar #verTag{display:none}
 <div id="ui"></div>
 <div id="flash" style="position:absolute;left:0;top:0;width:100%;height:100%;background:#eaf2ff;opacity:0;pointer-events:none;z-index:5"></div>
 <div id="rot" class="hide">Gira el teléfono<br>para jugar en vertical</div>
-<script src="game.js?v=3.71"></script>
+<script src="game.js?v=3.72"></script>
 </body>
 </html>
