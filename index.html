@@ -18,9 +18,11 @@
 :root{--bg:#0f1522;--panel:#182033;--panel2:#212b44;--ink:#f4ecd8;--mut:#9aa6bd;--acc:#e8553a;--gold:#ffcf4a;--ok:#4cc764;--line:rgba(255,255,255,.12)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b0f18;color:var(--ink);
+html,body{margin:0;padding:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#0b0f18;color:var(--ink);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;font-size:15px;touch-action:none;overscroll-behavior:none}
 input{-webkit-user-select:text;user-select:text}
+/* todo cuelga del body (no de la ventana inicial, que no crece cuando el navegador esconde sus barras) */
+body{position:relative}
 #c{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 /* viñeta: bordes un poco más oscuros (aire de cine); no estorba, ni a los toques ni al HUD */
 #vin{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 58%,rgba(4,8,18,.32) 100%)}
@@ -454,6 +456,7 @@ body.dlvc:has(#deliver:not(.hide)) :is(#obj,#feed,#banner.sd){visibility:hidden!
 #deliver .bar i{display:block;height:100%;background:var(--gold)}
 #bDive{position:absolute;right:26px;bottom:70px;width:104px;height:104px;border-radius:52px;border:3px solid #dff3ff;background:radial-gradient(#7fd3ff,#2f6bff);color:#06142e;font:900 16px system-ui;letter-spacing:.04em;pointer-events:auto;z-index:4;box-shadow:0 4px 16px rgba(0,0,0,.45)}
 #bDive.hide{display:none}
+body.land #bDive{width:84px;height:84px;right:14px;bottom:14px;font-size:13px}
 #bDive small{display:block;font:800 11px system-ui;opacity:.8;margin-top:2px}
 #bDive.on{background:radial-gradient(#ffd27f,#ff7a2f);border-color:#fff3c4;transform:scale(.94);box-shadow:0 0 18px rgba(255,150,60,.7)}
 body.sky #btns{display:none}
@@ -561,7 +564,7 @@ body.land:not(.mapbig) #bIns{top:54px}
 body.land:not(.mapbig) #bBag.hide + #bIns{right:84px;top:27px}
 body.land #ping{display:none}
 /* mapa abierto de lado: del alto que quede, a la izquierda del centro, con pausa a su lado */
-body.land.mapbig{--mmW:calc(100vh - var(--sab) - 16px)}
+body.land.mapbig{--mmW:calc(var(--gh,100vh) - var(--sab) - 16px)}
 body.land.mapbig #mm{top:6px}
 body.land.mapbig #bMenu{top:0;bottom:auto;left:auto;right:calc(100% + 10px)}
 body.land #me{width:min(176px,30vw);gap:3px}
@@ -572,26 +575,36 @@ body.land:not(.mapbig) #mid{margin-right:52px}
 body.land #joyB{width:104px;height:104px;margin:-52px 0 0 -52px;left:72px;top:calc(100% - 58px)}
 body.land #joyK{width:46px;height:46px}
 /* celular de lado con la barra del navegador: queda muy poca altura y todo se encoge un poco */
-@media (max-height:300px){
-  body.land #team .tH{margin:0 0 2px 2px;line-height:1}
-  body.land .tp{padding:2px 6px;margin-bottom:3px}
-  body.land .tp .n{display:flex;align-items:center;gap:6px}
-  body.land .tp .tl{flex:1 1 0;min-width:0}body.land .tp .hb{flex:1;min-width:0;margin:0}body.land .tp .ts{flex:0 0 auto;margin:0;font-size:9.5px}
-  body.land #joyB{width:88px;height:88px;margin:-44px 0 0 -44px;left:62px;top:calc(100% - 48px)}
-  body.land:not(.mapbig) #mm,body.land:not(.mapbig) #mini{width:70px}body.land:not(.mapbig) #mini{height:70px}
-  body.land:not(.mapbig) #bMenu,body.land:not(.mapbig) #bBag,body.land:not(.mapbig) #bIns{right:76px}
-  body.land #bDash{bottom:88px}
-}
-body.land #btns{width:340px;height:170px}
-body.land #bMelee{width:74px;height:74px;right:12px;bottom:10px}
-body.land #bDash{width:54px;height:54px;right:22px;bottom:92px}
-body.land #bShur{width:54px;height:54px;right:96px;bottom:10px}
-body.land #bSpec,body.land #bSpecA,body.land #bSpecL{width:50px;height:50px;bottom:12px}
-body.land #bSpecA{right:160px}
-body.land #bSpec{right:216px}
-body.land #bSpecL{right:272px}
-body.land #bBurn{width:52px;height:52px;right:94px;bottom:76px}
-body.land #bKill{right:94px;bottom:76px}
+body.land.vlow #team .tH{margin:0 0 2px 2px;line-height:1}
+body.land.vlow .tp{padding:2px 6px;margin-bottom:3px}
+body.land.vlow .tp .n{display:flex;align-items:center;gap:6px}
+body.land.vlow .tp .tl{flex:1 1 0;min-width:0}body.land.vlow .tp .hb{flex:1;min-width:0;margin:0}body.land.vlow .tp .ts{flex:0 0 auto;margin:0;font-size:9.5px}
+body.land.vlow #joyB{width:88px;height:88px;margin:-44px 0 0 -44px;left:62px;top:calc(100% - 48px)}
+body.land.vlow:not(.mapbig) #mm,body.land.vlow:not(.mapbig) #mini{width:70px}body.land.vlow:not(.mapbig) #mini{height:70px}
+body.land.vlow:not(.mapbig) #bMenu,body.land.vlow:not(.mapbig) #bBag,body.land.vlow:not(.mapbig) #bIns{right:76px}
+/* botones de lado en el mismo orden que en vertical: espada en la esquina y encima, subiendo, ONDA, LANZAR y LÍNEA;
+   a su izquierda, la estrella abajo, el dash encima y el remate más arriba */
+body.land{--tk:clamp(44px,calc((var(--gh,360px) - 90px) / 3 - 3px),54px)}
+body.land:not(.low){--tk:clamp(44px,calc((var(--gh,360px) - 180px) / 3 - 3px),54px)}
+body.land #btns{width:280px;height:var(--gh,100%)}
+body.land #bMelee{width:74px;height:74px;right:12px;bottom:8px}
+body.land #bShur{width:54px;height:54px;right:96px;bottom:8px}
+body.land #bDash{width:54px;height:54px;right:94px;bottom:66px}
+body.land #bSpec,body.land #bSpecA,body.land #bSpecL{width:var(--tk);height:var(--tk);right:calc(49px - var(--tk) / 2)}
+body.land #bSpecA{bottom:85px}
+body.land #bSpec{bottom:calc(87px + var(--tk))}
+body.land #bSpecL{bottom:calc(89px + var(--tk) * 2)}
+body.land.party #bSpec{bottom:85px}
+body.land #bKill,body.land #bCarry{width:54px;height:54px;right:94px;bottom:124px}
+body.land #bKill b,body.land #bCarry b{font-size:10px}
+body.land #bBurn{width:54px;height:54px;right:156px;bottom:70px}
+body.land.vlow #bKill,body.land.vlow #bCarry{right:154px;bottom:66px}
+body.land.vlow #bBurn{right:214px;bottom:36px}
+/* con poca altura el minimapa y sus botones se corren a la izquierda para dejar libre la columna de los poderes */
+body.land.low:not(.mapbig):not(.drop) #mm{margin-right:calc(47px + var(--tk) / 2)}
+body.land.low #ibar{right:calc(196px + var(--tk) / 2)}
+body.land.low #alive i{width:7px;height:7px;margin:0 1.5px}
+@media (max-width:799px){body.land #mid{gap:0 5px}body.land #mid #alive i{width:7px;height:7px;margin:0 1.5px}body.land #mid #alive{white-space:normal;text-align:center;font-size:9.5px;line-height:1.25}body.land #clock{font-size:18px}}
 body.land #alive,body.land #alive small{white-space:nowrap;display:inline}
 body.land #alive small{margin-left:5px}
 /* fin de partida de lado: el cartel va en una columna a la izquierda y deja ver el centro (tu ninja celebrando) */
@@ -619,7 +632,7 @@ body.party #bBurn{display:none!important}
 .lb.many .scr b{color:#ffb27a}
 #mini{pointer-events:auto;cursor:zoom-in}
 #mmX{display:none;position:absolute;right:-8px;top:-8px;width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(13,18,30,.92);color:#fff;font:900 16px system-ui;z-index:3;pointer-events:auto;padding:0}
-body.mapbig{--mmW:min(94vw,440px,calc(100vh - 330px))}
+body.mapbig{--mmW:min(94vw,440px,calc(var(--gh,100vh) - 330px))}
 #mmZ,#mmLeg{display:none}
 body.mapbig #mmZ{display:flex;flex-direction:column;gap:8px;position:absolute;right:8px;top:calc(var(--mmW) - 150px);z-index:3}
 #mmZ button{width:40px;height:40px;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:rgba(13,18,30,.88);color:#fff;font:900 22px/1 system-ui;padding:0;pointer-events:auto}
@@ -720,13 +733,12 @@ body.spec #bSpKill{bottom:calc(116px + var(--sab))}
 #bCarry b{position:relative;z-index:1;font:900 11px system-ui;letter-spacing:.03em;color:#fff}
 #bCarry.hide{display:none}
 #bCarry.drop{background:radial-gradient(#8a93a6,#3a4152)}
-body.land #bCarry{width:54px;height:54px;right:94px;bottom:76px}
 #bKill.off{background:rgba(18,24,40,.72);border-color:rgba(255,255,255,.35);animation:none}
 /* manejando un Mecha: solo su ataque, cargar, VOLVER y MECHAS */
 body.mechctl #btns > *:not(#bMelee):not(#bCarry):not(#bMech):not(#bBack){display:none!important}
 #bBack{display:none}
 body.mechctl #bBack{display:flex;flex-direction:column;align-items:center;justify-content:center;width:66px;height:66px;right:118px;bottom:118px;border:3px solid #ffd76a;background:radial-gradient(circle at 50% 35%,#8a6a22,#2a1e06 75%)}
-body.land.mechctl #bBack{width:58px;height:58px;right:22px;bottom:92px}
+body.land.mechctl #bBack{width:56px;height:56px;right:93px;bottom:66px}
 #bBack span{font-size:22px;line-height:1}
 #bBack b{font:900 10px system-ui;letter-spacing:.04em;color:#fff3c4}
 #bBack.off{opacity:.45;border-color:rgba(255,255,255,.35)}
@@ -741,7 +753,7 @@ body.mechctl #bMelee .mAtk span{font-size:30px;line-height:1.1}
 #bMech{width:64px;height:64px;right:26px;bottom:370px;border:3px solid #7df9ff;background:radial-gradient(circle at 50% 35%,#3e7fb0,#122238 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(125,249,255,.25),0 0 16px rgba(125,249,255,.55);animation:mechp 1.6s ease-in-out infinite alternate;overflow:visible}
 @keyframes mechp{from{box-shadow:0 0 0 2px rgba(125,249,255,.2),0 0 10px rgba(125,249,255,.4)}to{box-shadow:0 0 0 5px rgba(125,249,255,.35),0 0 22px rgba(125,249,255,.8)}}
 #bMech.hide{display:none}
-body.land #bMech{width:58px;height:58px;right:168px;bottom:78px}
+body.land #bMech{width:56px;height:56px;right:156px;bottom:8px}
 #bMech span{font-size:24px;line-height:1}
 #bMech b{font:900 9.5px system-ui;letter-spacing:.04em;color:#e8fdff;margin-top:1px}
 #bMech i{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;border-radius:10px;background:#ffd76a;color:#2a1205;font:900 12px/20px system-ui;font-style:normal;padding:0 4px;border:2px solid #122238}
@@ -870,6 +882,6 @@ body.ibar #verTag{display:none}
 <div id="ui"></div>
 <div id="flash" style="position:absolute;left:0;top:0;width:100%;height:100%;background:#eaf2ff;opacity:0;pointer-events:none;z-index:5"></div>
 <div id="rot" class="hide">Gira el teléfono<br>para jugar en vertical</div>
-<script src="game.js?v=3.77"></script>
+<script src="game.js?v=3.78"></script>
 </body>
 </html>
