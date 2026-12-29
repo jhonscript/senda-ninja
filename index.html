@@ -279,7 +279,7 @@ body.dwn #c{filter:grayscale(var(--dwnG,.9)) brightness(.78) contrast(1.05)}
 body.dwn #downfx{opacity:1;animation:dwnp 1.6s ease-in-out infinite}
 @keyframes dwnp{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
 #downfx b{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) scale(.6);font:900 38px system-ui;letter-spacing:.12em;color:#fff;text-shadow:0 0 18px #ff5d5d,0 3px 0 #6b0f0f;opacity:0}
-body:not(.land) #downfx b{top:55%}
+body:not(.land) #downfx b{top:55%}body.land #downfx b{top:63%;font-size:30px}
 #downfx.hit b{animation:dwnt 1.8s ease-out forwards}
 @keyframes dwnt{0%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}15%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.95)}}
 #hitfx{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(255,0,0,0) 50%,rgba(255,30,30,.55) 85%,rgba(200,0,0,.85) 100%)}
@@ -889,6 +889,6 @@ body.ibar #verTag{display:none}
 <div id="ui"></div>
 <div id="flash" style="position:absolute;left:0;top:0;width:100%;height:100%;background:#eaf2ff;opacity:0;pointer-events:none;z-index:5"></div>
 <div id="rot" class="hide">Gira el teléfono<br>para jugar en vertical</div>
-<script src="game.js?v=3.80"></script>
+<script src="game.js?v=3.81"></script>
 </body>
 </html>
