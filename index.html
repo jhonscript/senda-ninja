@@ -511,6 +511,8 @@ body.land #bRefall{left:calc(144px + min(300px,100vw - 508px));top:auto;bottom:c
 #joyB.on{opacity:1}
 #joyK{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.55);transform:translate(-50%,-50%)}
 #btns{position:absolute;right:0;bottom:0;width:230px;height:270px}
+/* flechitas: estos botones se arrastran en cuatro direcciones */
+.ab .cv{position:absolute;left:50%;top:5px;width:6px;height:6px;margin-left:-3px;border:solid #fff;border-width:2px 0 0 2px;transform:rotate(45deg);opacity:.7;pointer-events:none;z-index:1}.ab .cv.d{top:auto;bottom:4px;transform:rotate(225deg)}.ab .cv.l,.ab .cv.r{top:50%;margin:-3px 0 0;left:5px;transform:rotate(-45deg)}.ab .cv.r{left:auto;right:5px;transform:rotate(135deg)}body.kb .ab .cv{display:none}.ab .si{display:contents}
 #btns.crawl > *{opacity:.3}
 #btns.crawl > #bShur{opacity:1;box-shadow:0 0 0 3px #fff3c4,0 0 18px rgba(255,220,120,.7)}
 .ab{position:absolute;border-radius:50%;background:rgba(18,24,40,.72);border:2px solid rgba(255,255,255,.4);pointer-events:auto;touch-action:none;color:#fff;overflow:hidden}
@@ -898,6 +900,6 @@ body.ibar #verTag{display:none}
 <div id="ui"></div>
 <div id="flash" style="position:absolute;left:0;top:0;width:100%;height:100%;background:#eaf2ff;opacity:0;pointer-events:none;z-index:5"></div>
 <div id="rot" class="hide">Gira el teléfono<br>para jugar en vertical</div>
-<script src="game.js?v=3.92"></script>
+<script src="game.js?v=3.93"></script>
 </body>
 </html>
