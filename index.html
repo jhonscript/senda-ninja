@@ -456,7 +456,7 @@ body.dlvc:has(#deliver:not(.hide)) :is(#obj,#feed,#banner.sd){visibility:hidden!
 /* con el recuadro de levantar o entregar a la vista, la lista baja para no montarse */
 #feed{transition:top .25s ease}
 #tregua{position:absolute;left:calc(8px + var(--sal,0px));top:204px;width:130px;box-sizing:border-box;z-index:6;background:rgba(13,18,30,.8);border:1.5px solid #ffcf4a;border-radius:12px;padding:6px 7px 9px;color:#fff;pointer-events:auto;overflow:hidden}
-#tregua strong{display:block;font:900 14px system-ui;color:#ffcf4a;white-space:nowrap}#tregua strong small{display:block;font:700 11px system-ui;color:#dfe5f2}body.land.vlow #tregua strong small{display:inline}#tregua .tv{display:flex;justify-content:space-between;font:800 12px system-ui;margin:2px 0 5px}#tregua .tv b{color:#fff}
+#tregua strong small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tregua strong{display:block;font:900 14px system-ui;color:#ffcf4a;white-space:nowrap}#tregua strong small{display:block;font:700 11px system-ui;color:#dfe5f2}body.land.vlow #tregua strong small{display:inline}#tregua .tv{display:flex;justify-content:space-between;font:800 12px system-ui;margin:2px 0 5px}#tregua .tv b{color:#fff}
 #tregua .tb{display:flex;gap:6px}#tregua .tb button{flex:1;height:44px;border-radius:10px;border:2px solid transparent;font:900 16px system-ui;color:#fff;background:#2c7a4b;padding:0}#tregua .tb button+button{background:#8c3a34}#tregua .tb button.on{border-color:#fff}
 #tregua>i{position:absolute;left:0;bottom:0;height:3px;background:#ffcf4a;width:100%}#tregua.ver .tb{display:none}
 body.land #tregua{top:auto;bottom:calc(6px + var(--sab,0px));left:calc(150px + var(--sal,0px))}body.land.vlow #tregua{left:calc(122px + var(--sal,0px));bottom:3px;width:170px;padding:3px 6px 6px}body.land.vlow #tregua .tv{margin:0 0 3px}
@@ -871,7 +871,7 @@ body.ibar #verTag{display:none}
   <div id="me" style="display:none"><div class="mN"></div><div class="mH"><div class="mB"><i></i></div><b class="mV"></b><span class="mD"></span></div><div class="mK"></div><div class="mS"></div><div id="pows"></div></div>
   <div id="edge" class="hide"></div>
   <div id="feed"></div>
-  <div id="tregua" class="hide"><strong>¿Tregua? <small>ganan los dos</small></strong><div class="tv"></div><div class="tb"><button data-t="1">Sí</button><button data-t="0">No</button></div><i></i></div>
+  <div id="tregua" class="hide"><strong>¿Tregua? <small>Decide tu equipo</small></strong><div class="tv"></div><div class="tb"><button data-t="1">Sí</button><button data-t="0">No</button></div><i></i></div>
   <div id="deliver" class="hide"><span></span><div class="bar"><i></i></div></div>
   <div id="downed" class="hide"></div>
   <button id="bRefall" class="hide" data-key="R">Volver a caer</button>
@@ -906,6 +906,6 @@ body.ibar #verTag{display:none}
 <div id="ui"></div>
 <div id="flash" style="position:absolute;left:0;top:0;width:100%;height:100%;background:#eaf2ff;opacity:0;pointer-events:none;z-index:5"></div>
 <div id="rot" class="hide">Gira el teléfono<br>para jugar en vertical</div>
-<script src="game.js?v=4.0"></script>
+<script src="game.js?v=4.1"></script>
 </body>
 </html>
