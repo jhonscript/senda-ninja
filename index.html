@@ -792,6 +792,10 @@ body.mechctl #bMelee .mAtk span{font-size:30px;line-height:1.1}
 #bMech{width:64px;height:64px;right:26px;bottom:370px;border:3px solid #7df9ff;background:radial-gradient(circle at 50% 35%,#3e7fb0,#122238 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(125,249,255,.25),0 0 16px rgba(125,249,255,.55);animation:mechp 1.6s ease-in-out infinite alternate;overflow:visible}
 @keyframes mechp{from{box-shadow:0 0 0 2px rgba(125,249,255,.2),0 0 10px rgba(125,249,255,.4)}to{box-shadow:0 0 0 5px rgba(125,249,255,.35),0 0 22px rgba(125,249,255,.8)}}
 #bMech.hide{display:none}
+#bMech.senda b{font-size:8.5px;letter-spacing:0}
+body.mechctl #bMech.senda~#bBack,body.mechctl.sendam #bBack{display:none!important}
+#bMech.senda{animation:none;border-color:transparent;background:radial-gradient(circle at 50% 35%,#31557e,#122238 75%) padding-box,conic-gradient(var(--sc,#7df0ff) var(--sb,0%),rgba(255,255,255,.18) 0) border-box;border-width:5px}
+#bMech.senda.listo{box-shadow:0 0 18px rgba(125,240,255,.95);animation:sbl .9s ease-in-out infinite alternate}@keyframes sbl{to{transform:scale(1.08)}}
 body.land #bMech{width:56px;height:56px;right:156px;bottom:8px}
 #bMech span{font-size:24px;line-height:1}
 #bMech b{font:900 9.5px system-ui;letter-spacing:.04em;color:#e8fdff;margin-top:1px}
@@ -926,6 +930,6 @@ body.ibar #verTag{display:none}
 <script>/* mudanza: recibe lo guardado en la dirección vieja (viene tras el #, que no sale del celular). Solo estas (el juego, los robots y su cuenta), solo si aquí no hay nada, y cada juego lo revisa al abrirlo */
 (function(){try{var m=location.hash.match(/^#mudanza=([A-Za-z0-9_-]+)$/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);var s=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);var o=JSON.parse(new TextDecoder().decode(b));['sendaNinja.v1','sendabots-2','sendabots-clave','sendabots-cuenta'].forEach(function(k){if(typeof o[k]==='string'&&o[k].length<200000&&localStorage.getItem(k)===null){if(k!=='sendabots-clave')JSON.parse(o[k]);localStorage.setItem(k,o[k])}})}catch(e){}})();
 </script>
-<script src="game.js?v=5.0"></script>
+<script src="game.js?v=5.1"></script>
 </body>
 </html>
