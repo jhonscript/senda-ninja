@@ -774,7 +774,20 @@ body.spec #bSpKill{bottom:calc(116px + var(--sab))}
 #bCarry.drop{background:radial-gradient(#8a93a6,#3a4152)}
 #bKill.off{background:rgba(18,24,40,.72);border-color:rgba(255,255,255,.35);animation:none}
 /* manejando un Mecha: solo su ataque, cargar, VOLVER y MECHAS */
-body.mechctl #btns > *:not(#bMelee):not(#bCarry):not(#bMech):not(#bBack){display:none!important}
+body.mechctl #btns > *:not(#bMelee):not(#bCarry):not(#bMech):not(#bBack):not(#bArma){display:none!important}
+/* armas del Sendabot */
+#bArma{display:none}
+body.mechctl.sendam #bArma{display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;right:122px;bottom:118px;border:3px solid #cfe0ff;background:radial-gradient(circle at 50% 35%,#4a5f8c,#141c30 75%)}
+body.land.mechctl.sendam #bArma{width:54px;height:54px;right:96px;bottom:68px}
+body.mechctl.sendam #bArma.uno{display:none}
+#bArma span{font-size:22px;line-height:1}#bArma b{font:900 8.5px system-ui;letter-spacing:.02em;color:#e8fdff;margin-top:2px}
+#bMelee .mu{font:900 15px system-ui;font-style:normal;color:#fff}#bMelee .mu i{font:800 10px system-ui;font-style:normal;opacity:.7}#bMelee .mu.poco{color:#ffb35c}#bMelee .mu.rec{font-size:10px;color:#ffe14a}
+body.sendam #bMelee{background:radial-gradient(circle at 50% 35%,#3e7fb0,#122238 75%) padding-box,conic-gradient(#ffe14a var(--rec,0%),#7df9ff 0) border-box!important;border-color:transparent!important}
+.arD,.arG{display:grid;gap:8px;grid-template-columns:1fr 1fr}.arG{grid-template-columns:repeat(3,1fr);margin-top:8px}
+.arS,.arC,.arP{border-radius:12px;background:rgba(24,32,51,.95);border:1.5px solid var(--line);color:var(--ink);pointer-events:auto}
+.arS{min-height:52px;padding:7px 11px;text-align:left}.arS small{display:block;font-size:11.5px;color:var(--mut)}.arS b{font-size:14px}.arS.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.arC{min-height:74px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.arC span{font-size:22px;line-height:1.1}.arC b{font-size:12px;line-height:1.15}.arC small{font-size:11px;color:var(--mut)}.arC.on{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}.arC.otra{opacity:.55}
+.arP{padding:11px 13px}.arP small{display:block;font-size:12.5px;color:var(--mut);line-height:1.35;margin:4px 0 9px}
 #bBack{display:none}
 body.mechctl #bBack{display:flex;flex-direction:column;align-items:center;justify-content:center;width:66px;height:66px;right:118px;bottom:118px;border:3px solid #ffd76a;background:radial-gradient(circle at 50% 35%,#8a6a22,#2a1e06 75%)}
 body.land.mechctl #bBack{width:56px;height:56px;right:93px;bottom:66px}
@@ -915,6 +928,7 @@ body.ibar #verTag{display:none}
     <button class="ab" id="bMelee" data-act="melee" data-key="Clic"></button>
     <!-- remate: con el botón; en furia sale solo -->
     <button class="ab off" id="bKill" data-act="remate" data-key="F"><b>REMATE</b></button>
+    <button class="ab" id="bArma" aria-label="Cambiar de arma"></button>
     <button class="ab" id="bBack" aria-label="Volver a mi ninja"></button>
     <button class="ab hide" id="bMech" aria-label="Mechas"><span>🤖</span><b>MECHAS</b><i></i></button>
     <button class="ab hide" id="bBurn" data-act="burn" data-key="B"><i></i><b>FURIA</b></button>
@@ -930,6 +944,6 @@ body.ibar #verTag{display:none}
 <script>/* mudanza: recibe lo guardado en la dirección vieja (viene tras el #, que no sale del celular). Solo estas (el juego, los robots y su cuenta), solo si aquí no hay nada, y cada juego lo revisa al abrirlo */
 (function(){try{var m=location.hash.match(/^#mudanza=([A-Za-z0-9_-]+)$/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);var s=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);var o=JSON.parse(new TextDecoder().decode(b));['sendaNinja.v1','sendabots-2','sendabots-clave','sendabots-cuenta'].forEach(function(k){if(typeof o[k]==='string'&&o[k].length<200000&&localStorage.getItem(k)===null){if(k!=='sendabots-clave')JSON.parse(o[k]);localStorage.setItem(k,o[k])}})}catch(e){}})();
 </script>
-<script src="game.js?v=5.2"></script>
+<script src="game.js?v=5.3"></script>
 </body>
 </html>
