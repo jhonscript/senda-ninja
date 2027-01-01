@@ -944,6 +944,6 @@ body.ibar #verTag{display:none}
 <script>/* mudanza: recibe lo guardado en la dirección vieja (viene tras el #, que no sale del celular). Solo estas (el juego, los robots y su cuenta), solo si aquí no hay nada, y cada juego lo revisa al abrirlo */
 (function(){try{var m=location.hash.match(/^#mudanza=([A-Za-z0-9_-]+)$/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);var s=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);var o=JSON.parse(new TextDecoder().decode(b));['sendaNinja.v1','sendabots-2','sendabots-clave','sendabots-cuenta'].forEach(function(k){if(typeof o[k]==='string'&&o[k].length<200000&&localStorage.getItem(k)===null){if(k!=='sendabots-clave')JSON.parse(o[k]);localStorage.setItem(k,o[k])}})}catch(e){}})();
 </script>
-<script src="game.js?v=5.5"></script>
+<script src="game.js?v=5.6"></script>
 </body>
 </html>
